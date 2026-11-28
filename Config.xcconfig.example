@@ -1,0 +1,4 @@
+// Copy this file to Config.xcconfig and fill values locally.
+SUPABASE_URL = https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_ANON_KEY = YOUR_SUPABASE_ANON_KEY
+BUSINESS_ID = 00000000-0000-0000-0000-000000000000

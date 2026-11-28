@@ -9,12 +9,11 @@ import SwiftUI
 
 @main
 struct myAssocieteApp: App {
-    let persistenceController = PersistenceController.shared
+    @State private var store = AssociateStore()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            ContentView(store: store)
         }
     }
 }
