@@ -2,33 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>myAssociate Legal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>myAssociate Legal Center</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 40px auto; max-width: 760px; padding: 0 16px; line-height: 1.6; }
-    h1, h2 { line-height: 1.2; }
-    .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 16px; margin: 16px 0; }
-    a { text-underline-offset: 2px; }
-    .muted { opacity: 0.8; font-size: 0.95rem; }
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #dbe3ef;
+      --brand: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 260px);
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px 40px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .eyebrow { color: var(--brand); font-weight: 700; letter-spacing: 0.02em; font-size: 0.86rem; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: 2rem; line-height: 1.2; }
+    p { margin: 0; line-height: 1.65; }
+    .muted { color: var(--muted); }
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-weight: 600;
+      text-decoration: none;
+      background: #eff6ff;
+    }
+    .pill:hover { background: #dbeafe; }
+    .footer { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <h1>myAssociate Legal Pages</h1>
-  <p>This page hosts public legal links for SMS registration and customer communication compliance.</p>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">myAssociate Legal Center</div>
+      <h1>Privacy and SMS Terms</h1>
+      <p class="muted">Public legal pages for customer communication, Twilio A2P review, and SMS consent transparency.</p>
+    </section>
 
-  <div class="card">
-    <h2>Privacy Policy</h2>
-    <p>How we collect, use, and protect customer information for messaging and appointment communication.</p>
-    <p><a href="./privacy-policy.html">Open Privacy Policy</a></p>
-  </div>
+    <section class="grid" aria-label="Legal links">
+      <article class="card">
+        <h2>Privacy Policy</h2>
+        <p class="muted">Details on data collection, usage, retention, and SMS privacy commitments.</p>
+        <a class="pill" href="./privacy-policy.html">Open Privacy Policy</a>
+      </article>
 
-  <div class="card">
-    <h2>Terms and Conditions</h2>
-    <p>SMS terms, consent rules, opt-out instructions, and contact information.</p>
-    <p><a href="./terms-and-conditions.html">Open Terms and Conditions</a></p>
-  </div>
+      <article class="card">
+        <h2>Terms and Conditions</h2>
+        <p class="muted">SMS consent, message frequency, STOP/HELP behavior, and customer terms.</p>
+        <a class="pill" href="./terms-and-conditions.html">Open Terms and Conditions</a>
+      </article>
+    </section>
 
-  <p class="muted">Last updated: November 27, 2026</p>
+    <p class="footer">Last updated: November 28, 2026</p>
+  </main>
 </body>
 </html>

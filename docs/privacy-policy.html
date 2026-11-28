@@ -2,68 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | myAssociate</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 40px auto; max-width: 820px; padding: 0 16px; line-height: 1.7; }
-    h1, h2 { line-height: 1.25; }
-    a { text-underline-offset: 2px; }
-    .muted { opacity: 0.8; font-size: 0.95rem; }
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #dbe3ef;
+      --brand: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px 40px; }
+    .top a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    .top a:hover { text-decoration: underline; }
+    .hero {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    h1 { margin: 0 0 6px; line-height: 1.2; }
+    .muted { color: var(--muted); }
+    .section {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    h2 { margin: 0 0 8px; line-height: 1.25; font-size: 1.15rem; }
+    ul { margin: 0; padding-left: 20px; }
+    .notice {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.94rem;
+    }
   </style>
 </head>
 <body>
-  <p><a href="./index.html">Back to Legal Home</a></p>
-  <h1>Privacy Policy</h1>
-  <p class="muted">Effective date: November 27, 2026</p>
+  <main class="wrap">
+    <p class="top"><a href="./index.html">Back to Legal Home</a></p>
 
-  <p>
-    This Privacy Policy describes how myAssociate ("we", "us", "our") collects, uses, and protects information when communicating with customers by SMS and phone for service inquiries, booking, and appointment updates.
-  </p>
+    <section class="hero">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Effective date: November 28, 2026</p>
+      <p>This Privacy Policy describes how myAssociate collects, uses, and protects customer information for SMS and phone communications related to service requests and appointment workflows.</p>
+    </section>
 
-  <h2>Information We Collect</h2>
-  <ul>
-    <li>Phone number and contact details provided during calls or SMS conversations.</li>
-    <li>Message content related to service requests, booking, and appointment communication.</li>
-    <li>Operational data such as call/message timestamps and delivery metadata.</li>
-  </ul>
+    <section class="section">
+      <h2>Information We Collect</h2>
+      <ul>
+        <li>Phone number, name, and contact details shared during calls and SMS conversations.</li>
+        <li>Message content related to support, booking, and appointment communications.</li>
+        <li>Communication metadata such as timestamps, delivery status, and message/call identifiers.</li>
+      </ul>
+    </section>
 
-  <h2>How We Use Information</h2>
-  <ul>
-    <li>Respond to missed calls with an automatic customer-care text.</li>
-    <li>Continue two-way customer support and booking conversations by SMS.</li>
-    <li>Manage lead status, appointment details, and communication history.</li>
-    <li>Operate, secure, and improve service reliability.</li>
-  </ul>
+    <section class="section">
+      <h2>How We Use Information</h2>
+      <ul>
+        <li>Send immediate follow-up SMS after missed calls.</li>
+        <li>Support two-way customer care and booking conversations by SMS.</li>
+        <li>Track lead and appointment communication history for business operations.</li>
+        <li>Improve platform reliability, security, and service quality.</li>
+      </ul>
+    </section>
 
-  <h2>SMS Privacy Commitment</h2>
-  <p>
-    We do not sell, rent, or share phone numbers or personal information with third parties for their marketing purposes.
-  </p>
+    <section class="section">
+      <h2>SMS Privacy Commitment</h2>
+      <p>We do not sell, rent, or share your personal information, including your phone number or SMS opt-in data, with third parties for their marketing purposes.</p>
+    </section>
 
-  <h2>Data Sharing</h2>
-  <p>
-    We share data only with service providers necessary to deliver communications and platform functionality (for example, messaging/voice and infrastructure vendors), and only for business operations.
-  </p>
+    <section class="section">
+      <h2>Data Sharing</h2>
+      <p>We share information only with service providers needed to run this service, such as voice/SMS delivery and cloud hosting providers, and only for operational purposes.</p>
+    </section>
 
-  <h2>Data Retention</h2>
-  <p>
-    We retain communication records only as long as needed for customer support, booking operations, legal obligations, and legitimate business purposes.
-  </p>
+    <section class="section">
+      <h2>Data Retention</h2>
+      <p>We retain communication records only as long as required for support, operational, legal, and compliance purposes.</p>
+    </section>
 
-  <h2>Your Choices</h2>
-  <ul>
-    <li>Reply <strong>STOP</strong> to opt out of SMS at any time.</li>
-    <li>Reply <strong>HELP</strong> for assistance.</li>
-    <li>Contact us to request updates or deletion where applicable.</li>
-  </ul>
+    <section class="section">
+      <h2>Your Choices</h2>
+      <ul>
+        <li>Reply <strong>STOP</strong> to opt out of SMS at any time.</li>
+        <li>Reply <strong>HELP</strong> for assistance.</li>
+        <li>Contact us to request updates or deletion where applicable.</li>
+      </ul>
+    </section>
 
-  <h2>Contact</h2>
-  <p>
-    Brand: myAssociate<br>
-    Email: support@myassociate.app
-  </p>
-
-  <p class="muted">If your registered brand/legal name differs from "myAssociate", update this page to match your Twilio registration exactly.</p>
+    <section class="section">
+      <h2>Contact</h2>
+      <p>
+        Brand: AboubacarKanadji (myAssociate)<br>
+        Email: support@myassociate.app
+      </p>
+      <p class="notice">Update this contact email and brand display text if your registered Twilio legal brand differs.</p>
+    </section>
+  </main>
 </body>
 </html>
