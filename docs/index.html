@@ -78,23 +78,23 @@
     </section>
 
     <section class="card" style="margin-top:16px" aria-label="Get text messages">
-      <h2>Get text messages from us</h2>
-      <p class="muted">Enter your mobile number and we will text you about your service request, booking, and appointments.</p>
+      <h2>Request a callback</h2>
+      <p class="muted">Enter your phone number and we will call you back. Text messages are optional: tick the box below only if you also want to receive them.</p>
       <form id="optin-form" style="margin-top:12px" novalidate>
         <label for="optin-name" style="display:block;font-weight:600">Name (optional)</label>
         <input id="optin-name" name="name" type="text" autocomplete="name" maxlength="80" style="width:100%;max-width:360px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;margin:4px 0 12px">
 
-        <label for="optin-phone" style="display:block;font-weight:600">Mobile phone number</label>
+        <label for="optin-phone" style="display:block;font-weight:600">Phone number</label>
         <input id="optin-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required style="width:100%;max-width:360px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;margin:4px 0 12px">
 
         <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 
         <label for="optin-consent" style="display:flex;gap:10px;align-items:flex-start;max-width:720px;line-height:1.5">
-          <input id="optin-consent" name="consent" type="checkbox" required style="margin-top:5px;flex:none">
-          <span>I agree to receive text messages from myAssociate (AboubacarKanadji) at the phone number above about my service request, booking, and appointments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="./terms-and-conditions.html">Terms and Conditions</a> and <a href="./privacy-policy.html">Privacy Policy</a>.</span>
+          <input id="optin-consent" name="consent" type="checkbox" style="margin-top:5px;flex:none">
+          <span>(Optional) I agree to receive text messages from myAssociate (AboubacarKanadji) at the phone number above about my service request, booking, and appointments. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="./terms-and-conditions.html">Terms and Conditions</a> and <a href="./privacy-policy.html">Privacy Policy</a>.</span>
         </label>
 
-        <button id="optin-submit" type="submit" style="margin-top:14px;padding:10px 18px;border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:1rem;cursor:pointer">Text me</button>
+        <button id="optin-submit" type="submit" style="margin-top:14px;padding:10px 18px;border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:1rem;cursor:pointer">Request a callback</button>
         <p id="optin-status" role="status" style="margin-top:10px;font-weight:600"></p>
       </form>
     </section>
@@ -118,10 +118,7 @@
             show("Please enter a valid 10-digit US mobile number.", false);
             return;
           }
-          if (!form.consent.checked) {
-            show("Please tick the consent box to receive text messages.", false);
-            return;
-          }
+          var wantsText = form.consent.checked;
           button.disabled = true;
           show("Sending...", true);
           fetch(endpoint, {
@@ -130,7 +127,7 @@
             body: JSON.stringify({
               name: form.name.value,
               phone: phone,
-              consent: true,
+              consent: wantsText,
               website: form.website.value,
               page: location.href
             })
@@ -141,7 +138,9 @@
             .then(function (result) {
               if (result.ok) {
                 form.reset();
-                show("Thanks. You are signed up for text messages from (872) 259-0070.", true);
+                show(wantsText
+                  ? "Thanks. We will call you back, and you are signed up for text messages from (872) 259-0070."
+                  : "Thanks. We will call you back. You will not receive text messages.", true);
               } else {
                 show(result.data.error || "Something went wrong. Please call or text us instead.", false);
               }

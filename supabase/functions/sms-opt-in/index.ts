@@ -49,9 +49,10 @@ Deno.serve(async (req) => {
     // Honeypot: real visitors never fill this hidden field.
     if (String(body.website ?? "").trim() !== "") return json({ ok: true });
 
-    if (body.consent !== true) {
-      return json({ ok: false, error: "Please tick the consent box to receive text messages." }, 400);
-    }
+    // Consent is optional: without it we only record a callback request
+    // and never send a text.
+    const consent = body.consent === true;
+    const kind = consent ? "sms_web_opt_in" : "web_callback_request";
     const phone = normalizeUsPhone(String(body.phone ?? ""));
     if (!phone) {
       return json({ ok: false, error: "Please enter a valid 10-digit US mobile number." }, 400);
@@ -80,7 +81,7 @@ Deno.serve(async (req) => {
       .select("id")
       .eq("contact_id", contact.id)
       .eq("event_type", "note_added")
-      .eq("metadata->>kind", "sms_web_opt_in")
+      .eq("metadata->>kind", kind)
       .gte("created_at", since)
       .limit(1);
     if (recent.error) throw recent.error;
@@ -122,15 +123,19 @@ Deno.serve(async (req) => {
       contactId: contact.id,
       leadId: lead.id,
       eventType: "note_added",
-      description: "Opted in to text messages on the website form",
+      description: consent
+        ? "Opted in to text messages on the website form"
+        : "Requested a callback on the website form (no text consent)",
       metadata: {
-        kind: "sms_web_opt_in",
-        consent: true,
+        kind,
+        consent,
         phone,
         page: String(body.page ?? "").slice(0, 300),
         user_agent: (req.headers.get("user-agent") ?? "").slice(0, 300),
       },
     });
+
+    if (!consent) return json({ ok: true, texted: false });
 
     // The consent is saved even if the confirmation text cannot be sent.
     try {
