@@ -5,6 +5,7 @@ import {
   escapeXml,
   isTwilioForm,
   renderTemplate,
+  requireBusinessOwner,
   supabase,
   textResponse,
   TWILIO_ACCOUNT_SID,
@@ -142,10 +143,20 @@ Deno.serve(async (req) => {
       return twiml(`<Say voice="alice">Thank you. Goodbye.</Say>`);
     }
 
-    // App: owner taps "Call to Confirm".
+    // App: owner taps "Call to Confirm" (or simulates a keypress). Requires the owner's session.
     const body = await req.json().catch(() => ({}));
     const appointmentId = String(body.appointment_id ?? queryAppointmentId);
     if (!appointmentId) return textResponse("Missing appointment_id", 400);
+
+    const appointment = await loadAppointment(appointmentId);
+    const denied = await requireBusinessOwner(req, appointment.business_id);
+    if (denied) return denied;
+
+    const digits = String(body.Digits ?? "");
+    if (digits) {
+      if (!(await applyKeypress(appointmentId, digits))) return textResponse("Invalid keypress", 400);
+      return textResponse("keypress_applied");
+    }
 
     const sid = await startCall(appointmentId);
     return textResponse(`call_started:${sid}`);

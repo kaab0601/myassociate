@@ -283,12 +283,35 @@ actor SupabaseAssociateRepository: AssociateRepositoryProtocol {
         }
     }
 
+    nonisolated var requiresSignIn: Bool { true }
+
+    func hasSession() async -> Bool {
+        (try? await client.auth.session) != nil
+    }
+
+    func signIn(email: String, password: String) async throws {
+        try await withStep("sign in") {
+            _ = try await client.auth.signIn(email: email, password: password)
+        }
+    }
+
+    func signOut() async throws {
+        try await client.auth.signOut()
+    }
+
     private func invoke(function: String, json: [String: String]) async throws -> Data {
+        let session: Session
+        do {
+            session = try await client.auth.session
+        } catch {
+            throw RepositoryError.invalidResponse("Sign in required before calling \(function).")
+        }
         let url = supabaseURL.appendingPathComponent("functions/v1/\(function)")
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
+        request.setValue(anonKey, forHTTPHeaderField: "apikey")
+        request.setValue("Bearer \(session.accessToken)", forHTTPHeaderField: "Authorization")
         request.httpBody = try JSONSerialization.data(withJSONObject: json, options: [])
 
         let (data, response) = try await URLSession.shared.data(for: request)

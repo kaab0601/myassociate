@@ -5,6 +5,7 @@ import {
   findOrCreateConversation,
   isTwilioForm,
   renderTemplate,
+  requireBusinessOwner,
   sanitizePhone,
   sendSms,
   supabase,
@@ -24,6 +25,9 @@ Deno.serve(async (req) => {
     } else {
       const body = await req.json().catch(() => ({}));
       for (const [key, value] of Object.entries(body)) payload[key] = String(value ?? "");
+      // The JSON path is for the signed-in owner only; never let the public text arbitrary numbers.
+      const denied = await requireBusinessOwner(req, payload.business_id ?? url.searchParams.get("business_id") ?? "");
+      if (denied) return denied;
     }
 
     const from = sanitizePhone(payload.From ?? "");

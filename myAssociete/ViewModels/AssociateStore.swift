@@ -53,16 +53,58 @@ final class AssociateStore {
         self.appointments = []
         self.activities = []
 
+        self.needsSignIn = repository.requiresSignIn
+
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            if repository.requiresSignIn {
+                needsSignIn = !(await repository.hasSession())
+            }
+            if !needsSignIn {
+                await startLoading()
+            }
+        }
+    }
+
+    var needsSignIn: Bool
+    var isSigningIn = false
+    var signInError: String?
+
+    func signIn(email: String, password: String) async {
+        isSigningIn = true
+        signInError = nil
+        do {
+            try await repository.signIn(email: email, password: password)
+            needsSignIn = false
+            await startLoading()
+        } catch {
+            signInError = error.localizedDescription
+        }
+        isSigningIn = false
+    }
+
+    func signOut() async {
+        observationTask?.cancel()
+        observationTask = nil
+        try? await repository.signOut()
+        contacts = []
+        leads = []
+        conversations = []
+        messages = []
+        appointments = []
+        activities = []
+        needsSignIn = true
+    }
+
+    private func startLoading() async {
+        observationTask?.cancel()
         observationTask = Task { @MainActor [weak self] in
             guard let self else { return }
             for await snapshot in repository.observeSnapshotChanges() {
                 apply(snapshot)
             }
         }
-
-        Task {
-            await refresh()
-        }
+        await refresh()
     }
 
     var preset: IndustryPreset { business.industryPreset }

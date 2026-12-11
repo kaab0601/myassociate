@@ -24,6 +24,19 @@ protocol AssociateRepositoryProtocol: Sendable {
     func switchPreset(_ preset: IndustryPreset) async throws
     func updateBusinessName(_ name: String) async throws
     func updateMissedCallTemplate(_ template: String) async throws
+
+    /// Live mode requires an owner session; Mock Mode does not.
+    var requiresSignIn: Bool { get }
+    func hasSession() async -> Bool
+    func signIn(email: String, password: String) async throws
+    func signOut() async throws
+}
+
+extension AssociateRepositoryProtocol {
+    var requiresSignIn: Bool { false }
+    func hasSession() async -> Bool { true }
+    func signIn(email: String, password: String) async throws {}
+    func signOut() async throws {}
 }
 
 enum AssociateRepositoryFactory {

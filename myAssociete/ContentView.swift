@@ -11,6 +11,14 @@ struct ContentView: View {
     @Bindable var store: AssociateStore
 
     var body: some View {
+        if store.needsSignIn {
+            SignInView(store: store)
+        } else {
+            tabs
+        }
+    }
+
+    private var tabs: some View {
         TabView {
             LeadsInboxView(store: store)
                 .tabItem {

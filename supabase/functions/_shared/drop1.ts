@@ -160,3 +160,23 @@ export async function appendActivity(input: {
   });
   if (error) throw error;
 }
+
+// Verifies the caller's Supabase access token and that they own the business.
+// Returns null when allowed, otherwise the error Response to send back.
+export async function requireBusinessOwner(req: Request, businessId: string): Promise<Response | null> {
+  const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!token) return textResponse("Sign in required", 401);
+
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user) return textResponse("Invalid session", 401);
+
+  const business = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("id", businessId)
+    .eq("owner_user_id", data.user.id)
+    .maybeSingle();
+  if (business.error) throw business.error;
+  if (!business.data) return textResponse("Not allowed", 403);
+  return null;
+}

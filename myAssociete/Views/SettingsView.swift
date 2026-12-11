@@ -83,6 +83,14 @@ struct SettingsView: View {
                         }
                     }
                 }
+
+                if store.isLiveMode {
+                    Section {
+                        Button("Sign Out", role: .destructive) {
+                            Task { await store.signOut() }
+                        }
+                    }
+                }
             }
             .navigationTitle("Settings")
         }

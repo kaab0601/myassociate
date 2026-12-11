@@ -1,7 +1,7 @@
-import { appendActivity, sendSms, supabase, textResponse } from "../_shared/drop1.ts";
+import { appendActivity, requireBusinessOwner, sendSms, supabase, textResponse } from "../_shared/drop1.ts";
 
 // Called by the iOS app when the owner replies in a thread.
-// Deploy WITH Supabase JWT verification (the default).
+// Deployed with --no-verify-jwt; the function verifies the owner's session itself.
 Deno.serve(async (req) => {
   try {
     if (req.method !== "POST") return textResponse("Method not allowed", 405);
@@ -18,6 +18,9 @@ Deno.serve(async (req) => {
       .single();
     if (conversationResult.error) throw conversationResult.error;
     const conversation = conversationResult.data;
+
+    const denied = await requireBusinessOwner(req, conversation.business_id);
+    if (denied) return denied;
 
     const businessResult = await supabase
       .from("businesses")
